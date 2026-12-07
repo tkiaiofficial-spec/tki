@@ -21,35 +21,35 @@
 
   <div>
     <strong id="profileName">Yacine</strong>
-    <p id="profileEmail">Mon compte</p>
+    <p id="profileEmail" data-i18n="myAccount">Mon compte</p>
   </div>
 </div>
 
-<button id="googleLoginButton" class="profile-option" type="button">
+<button id="googleLoginButton" class="profile-option" type="button" data-i18n="loginGoogle">
   🔐 Se connecter avec Google
 </button>
 
 <div class="profile-separator"></div>
 
-<button id="appearanceButton" class="profile-option" type="button">
+<button id="appearanceButton" class="profile-option" type="button" data-i18n="appearance">
   🎨 Apparence
 </button>
 
 <div id="appearanceMenu" class="appearance-menu">
-  <button id="lightTheme" class="theme-option" type="button">
+  <button id="lightTheme" class="theme-option" type="button" data-i18n="lightMode">
     ☀️ Clair
   </button>
 
-  <button id="darkTheme" class="theme-option" type="button">
+  <button id="darkTheme" class="theme-option" type="button" data-i18n="darkMode">
     🌙 Sombre
   </button>
 </div>
 
-<button id="customizationButton" class="profile-option" type="button">
+<button id="customizationButton" class="profile-option" type="button" data-i18n="customization">
   🎨 Personnalisation
 </button>
 
-<button id="languageButton" class="profile-option" type="button">
+<button id="languageButton" class="profile-option" type="button" data-i18n="languageLabel">
   🌍 Langue
 </button>
 
@@ -75,72 +75,76 @@
   </button>
 </div>
 
-<button id="notificationButton" class="profile-option" type="button">
+<button id="notificationButton" class="profile-option" type="button" data-i18n="notificationsLabel">
   🔔 Notifications
 </button>
 
 <div id="notificationMenu" class="notification-menu">
 
   <div class="setting-row">
-    <span>🔔 Notifications générales</span>
-    <button class="toggle active" data-setting="general" type="button">
+    <span data-i18n="generalNotifications">🔔 Notifications générales</span>
+    <button class="toggle active" data-setting="general" type="button" aria-pressed="true">
       ON
     </button>
   </div>
 
   <div class="setting-row">
-    <span>🤖 Réponses terminées</span>
-    <button class="toggle active" data-setting="responses" type="button">
+    <span data-i18n="responseNotifications">🤖 Réponses terminées</span>
+    <button class="toggle active" data-setting="responses" type="button" aria-pressed="true">
       ON
     </button>
   </div>
 
   <div class="setting-row">
-    <span>🆕 Nouveautés TKI</span>
-    <button class="toggle active" data-setting="news" type="button">
+    <span data-i18n="newsNotifications">🆕 Nouveautés TKI</span>
+    <button class="toggle active" data-setting="news" type="button" aria-pressed="true">
       ON
     </button>
   </div>
 
 </div>
 
-<button id="settingsButton" class="profile-option" type="button">
+<button id="settingsButton" class="profile-option" type="button" data-i18n="settingsLabel">
   ⚙️ Paramètres
 </button>
 
 <div id="settingsMenu" class="settings-menu">
 
   <div class="setting-row">
-    <span>🔊 Sons</span>
+    <span data-i18n="soundLabel">🔊 Sons</span>
 
     <button
       class="toggle active"
       id="soundToggle"
+      data-setting="sound"
       type="button"
+      aria-pressed="true"
     >
       ON
     </button>
   </div>
 
   <div class="setting-row">
-    <span>✨ Animations</span>
+    <span data-i18n="animationLabel">✨ Animations</span>
 
     <button
       class="toggle active"
       id="animationToggle"
+      data-setting="animations"
       type="button"
+      aria-pressed="true"
     >
       ON
     </button>
   </div>
 
   <div class="text-size-setting">
-    <span>🔤 Taille du texte</span>
+    <span data-i18n="textSizeLabel">🔤 Taille du texte</span>
 
     <select id="textSize">
-      <option value="small">Petit</option>
-      <option value="normal" selected>Normal</option>
-      <option value="large">Grand</option>
+      <option value="small" data-i18n="sizeSmall">Petit</option>
+      <option value="normal" selected data-i18n="sizeNormal">Normal</option>
+      <option value="large" data-i18n="sizeLarge">Grand</option>
     </select>
   </div>
 
@@ -148,6 +152,7 @@
     id="resetSettings"
     class="reset-button"
     type="button"
+    data-i18n="resetSettings"
   >
     🔄 Réinitialiser les paramètres
   </button>
@@ -170,11 +175,11 @@
   <div class="customization-header">
 
     <div>
-      <h2 id="customizationTitle">
+      <h2 id="customizationTitle" data-i18n="customizationModalTitle">
         🎨 Personnalisation
       </h2>
 
-      <p class="customization-description">
+      <p class="customization-description" data-i18n="customizationIntro">
         Personnalise l'apparence de TKI.
       </p>
     </div>
@@ -184,6 +189,7 @@
       class="customization-button"
       type="button"
       aria-label="Fermer"
+      data-i18n-aria-label="closeLabel"
     >
       ✕
     </button>
@@ -195,9 +201,9 @@
 
   <section class="customization-section">
 
-    <h3>🌟 Thèmes TKI</h3>
+    <h3 data-i18n="themeSection">🌟 Thèmes TKI</h3>
 
-    <p class="customization-description">
+    <p class="customization-description" data-i18n="themeDescription">
       Choisis une ambiance prédéfinie pour TKI.
     </p>
 
@@ -207,7 +213,7 @@
       type="button"
     >
       ✨
-      <span>TKI classique</span>
+      <span data-i18n="classicTheme">TKI classique</span>
     </button>
 
     <div class="custom-theme-row">
@@ -218,11 +224,11 @@
         type="button"
       >
         🎃
-        <span>Halloween</span>
+        <span data-i18n="halloweenTheme">Halloween</span>
       </button>
 
       <div class="custom-theme-background">
-        <span>Fond d'écran</span>
+        <span data-i18n="wallpaperLabel">Fond d'écran</span>
 
         <button
           class="theme-background-toggle"
@@ -243,11 +249,11 @@
         type="button"
       >
         🎄
-        <span>Noël</span>
+        <span data-i18n="christmasTheme">Noël</span>
       </button>
 
       <div class="custom-theme-background">
-        <span>Fond d'écran</span>
+        <span data-i18n="wallpaperLabel">Fond d'écran</span>
 
         <button
           class="theme-background-toggle"
@@ -268,11 +274,11 @@
         type="button"
       >
         🎆
-        <span>Nouvel An</span>
+        <span data-i18n="newyearTheme">Nouvel An</span>
       </button>
 
       <div class="custom-theme-background">
-        <span>Fond d'écran</span>
+        <span data-i18n="wallpaperLabel">Fond d'écran</span>
 
         <button
           class="theme-background-toggle"
@@ -293,11 +299,11 @@
         type="button"
       >
         ☪️
-        <span>Aid</span>
+        <span data-i18n="aidTheme">Aid</span>
       </button>
 
       <div class="custom-theme-background">
-        <span>Fond d'écran</span>
+        <span data-i18n="wallpaperLabel">Fond d'écran</span>
 
         <button
           class="theme-background-toggle"
@@ -317,9 +323,9 @@
 
   <section class="customization-section">
 
-    <h3>💬 Couleur des bulles</h3>
+    <h3 data-i18n="bubbleSection">💬 Couleur des bulles</h3>
 
-    <p class="customization-description">
+    <p class="customization-description" data-i18n="bubbleDescription">
       Choisis une couleur prédéfinie pour tes messages.
     </p>
 
@@ -331,7 +337,7 @@
         type="button"
         style="background:#C9A227;color:white;"
       >
-        Or
+        <span data-i18n="goldColor">Or</span>
       </button>
 
       <button
@@ -340,7 +346,7 @@
         type="button"
         style="background:#3b82f6;color:white;"
       >
-        Bleu
+        <span data-i18n="blueColor">Bleu</span>
       </button>
 
       <button
@@ -349,7 +355,7 @@
         type="button"
         style="background:#22a06b;color:white;"
       >
-        Vert
+        <span data-i18n="greenColor">Vert</span>
       </button>
 
       <button
@@ -358,7 +364,7 @@
         type="button"
         style="background:#8b5cf6;color:white;"
       >
-        Violet
+        <span data-i18n="purpleColor">Violet</span>
       </button>
 
       <button
@@ -367,7 +373,7 @@
         type="button"
         style="background:#e53935;color:white;"
       >
-        Rouge
+        <span data-i18n="redColor">Rouge</span>
       </button>
 
     </div>
@@ -380,7 +386,7 @@
   <section class="customization-section">
 
     <h3>
-      ⭐ Personnalisation avancée
+      <span data-i18n="advancedPersonalization">⭐ Personnalisation avancée</span>
 
       <span class="custom-pro-badge">
         PRO
@@ -388,7 +394,7 @@
 
     </h3>
 
-    <p class="customization-description">
+    <p class="customization-description" data-i18n="proDescription">
       Débloque davantage de possibilités avec TKI Pro.
     </p>
 
@@ -398,7 +404,7 @@
     <div class="custom-pro-option">
 
       <h4>
-        🖼️ Fond d'écran personnalisé
+        <span data-i18n="customWallpaperTitle">🖼️ Fond d'écran personnalisé</span>
 
         <span class="custom-pro-badge">
           PRO
@@ -406,7 +412,7 @@
 
       </h4>
 
-      <p>
+      <p data-i18n="customWallpaperDescription">
         Utilise ta propre image comme arrière-plan de TKI.
       </p>
 
@@ -424,7 +430,7 @@
           class="customization-button primary"
           type="button"
         >
-          🖼️ Choisir une image
+          <span data-i18n="chooseImage">🖼️ Choisir une image</span>
         </button>
 
         <button
@@ -432,7 +438,7 @@
           class="customization-button"
           type="button"
         >
-          Retirer
+          <span data-i18n="removeButton">Retirer</span>
         </button>
 
       </div>
@@ -445,7 +451,7 @@
     <div class="custom-pro-option">
 
       <h4>
-        🎨 Couleurs personnalisées
+        <span data-i18n="customColorsTitle">🎨 Couleurs personnalisées</span>
 
         <span class="custom-pro-badge">
           PRO
@@ -453,12 +459,12 @@
 
       </h4>
 
-      <p>
+      <p data-i18n="customColorsDescription">
         Choisis librement les couleurs de tes bulles.
       </p>
 
       <label>
-        Moi
+        <span data-i18n="myBubbleLabel">Moi</span>
 
         <input
           id="userBubbleColor"
@@ -469,7 +475,7 @@
       </label>
 
       <label>
-        TKI
+        <span data-i18n="aiBubbleLabel">TKI</span>
 
         <input
           id="aiBubbleColor"
@@ -487,7 +493,7 @@
     <div class="custom-pro-option">
 
       <h4>
-        ✨ Couleur principale de TKI
+        <span data-i18n="accentColorTitle">✨ Couleur principale de TKI</span>
 
         <span class="custom-pro-badge">
           PRO
@@ -495,12 +501,12 @@
 
       </h4>
 
-      <p>
+      <p data-i18n="accentColorDescription">
         Personnalise la couleur principale de l'interface.
       </p>
 
       <label>
-        Couleur
+        <span data-i18n="colorLabel">Couleur</span>
 
         <input
           id="accentColor"
@@ -518,7 +524,7 @@
     <div class="custom-pro-option">
 
       <h4>
-        🖼️ Icône Image
+        <span data-i18n="imageIconTitle">🖼️ Icône Image</span>
 
         <span class="custom-pro-badge">
           PRO
@@ -526,7 +532,7 @@
 
       </h4>
 
-      <p>
+      <p data-i18n="imageIconDescription">
         Choisis l'icône utilisée pour envoyer une image.
       </p>
 
@@ -534,19 +540,19 @@
         id="imageIconSelect"
         class="customization-select"
       >
-        <option value="🖼️">
+        <option value="🖼️" data-i18n="optionImage">
           🖼️ Image
         </option>
 
-        <option value="📷">
+        <option value="📷" data-i18n="optionCamera">
           📷 Appareil photo
         </option>
 
-        <option value="🌄">
+        <option value="🌄" data-i18n="optionLandscape">
           🌄 Paysage
         </option>
 
-        <option value="🎨">
+        <option value="🎨" data-i18n="optionCreative">
           🎨 Créatif
         </option>
       </select>
@@ -559,7 +565,7 @@
     <div class="custom-pro-option">
 
       <h4>
-        🌐 Icône Internet
+        <span data-i18n="webIconTitle">🌐 Icône Internet</span>
 
         <span class="custom-pro-badge">
           PRO
@@ -567,7 +573,7 @@
 
       </h4>
 
-      <p>
+      <p data-i18n="webIconDescription">
         Choisis l'icône utilisée pour la recherche Internet.
       </p>
 
@@ -575,19 +581,19 @@
         id="webIconSelect"
         class="customization-select"
       >
-        <option value="🌐">
+        <option value="🌐" data-i18n="optionInternet">
           🌐 Internet
         </option>
 
-        <option value="🔎">
+        <option value="🔎" data-i18n="optionSearch">
           🔎 Recherche
         </option>
 
-        <option value="🕸️">
+        <option value="🕸️" data-i18n="optionWeb">
           🕸️ Web
         </option>
 
-        <option value="💻">
+        <option value="💻" data-i18n="optionComputer">
           💻 Ordinateur
         </option>
       </select>
@@ -605,6 +611,7 @@
       id="resetCustomizationButton"
       class="customization-button"
       type="button"
+      data-i18n="resetCustomization"
     >
       🔄 Réinitialiser
     </button>
@@ -613,6 +620,7 @@
       id="closeCustomizationButtonBottom"
       class="customization-button primary"
       type="button"
+      data-i18n="doneLabel"
     >
       Terminé
     </button>
@@ -649,19 +657,39 @@
     class="new-chat"
     id="newChatButton"
     type="button"
+    data-i18n="newDiscussion"
   >
     ＋ Nouvelle discussion
   </button>
 
   <div class="history">
 
-    <p class="history-title">
-      Discussions
-    </p>
+    <section class="conversation-group">
+      <p class="history-title" data-i18n="favoritesTitle">
+        ⭐ Favoris
+      </p>
+      <div id="favoriteConversationList"></div>
+    </section>
 
-    <div id="conversationList"></div>
+    <section class="conversation-group">
+      <p class="history-title" data-i18n="discussionsTitle">
+        Discussions
+      </p>
+      <div id="conversationList"></div>
+    </section>
 
   </div>
+
+  <button
+    id="sidebarSettingsButton"
+    class="sidebar-settings-button"
+    type="button"
+    data-i18n="settingsLabel"
+    aria-haspopup="dialog"
+    aria-controls="settingsModal"
+  >
+    ⚙️ Paramètres
+  </button>
 
 </aside>
 
@@ -696,7 +724,7 @@
     id="welcomeMessage"
     class="welcome"
   >
-    <h1>
+    <h1 data-i18n="welcomeGreeting">
       Bonjour, <span id="username">Yacine</span> ✨
     </h1>
   </div>
@@ -717,6 +745,7 @@
       class="image-button"
       type="button"
       title="Ajouter une image"
+      data-i18n-title="addImage"
     >
       🖼️
     </button>
@@ -734,6 +763,7 @@
       class="web-search-button"
       type="button"
       title="Recherche Internet désactivée"
+      data-i18n-title="webSearchDisabled"
     >
       🌐
     </button>
@@ -743,6 +773,7 @@
       id="messageInput"
       type="text"
       placeholder="Posez votre question..."
+      data-i18n-placeholder="questionPlaceholder"
       autocomplete="off"
     />
 
@@ -752,6 +783,7 @@
       class="send"
       type="button"
       aria-label="Envoyer"
+      data-i18n-aria-label="sendLabel"
     >
       ➤
     </button>
@@ -777,6 +809,7 @@
       class="remove-image-button"
       type="button"
       title="Retirer l'image"
+      data-i18n-title="removeImage"
     >
       ✕
     </button>
@@ -825,6 +858,61 @@
     aria-hidden="true"
   >
     🌙⭐
+  </div>
+
+  <!-- =========================
+       PARAMÈTRES COMPLETS
+  ========================== -->
+
+  <div id="settingsModal" class="settings-modal" aria-hidden="true">
+    <section class="settings-modal-content" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <header class="settings-modal-header">
+        <div>
+          <p class="settings-modal-eyebrow">TKI / PREFERENCES</p>
+          <h2 id="settingsModalTitle" data-i18n="fullSettingsTitle">⚙️ Paramètres</h2>
+          <p class="settings-modal-subtitle" data-i18n="settingsSubtitle">Personnalise le fonctionnement de TKI.</p>
+        </div>
+        <button id="closeSettingsModal" class="settings-modal-close" type="button" aria-label="Fermer" data-i18n-aria-label="closeLabel">✕</button>
+      </header>
+
+      <div class="settings-modal-grid">
+        <section class="settings-card">
+          <div class="settings-card-heading"><span class="settings-card-icon">🌍</span><div><h3 data-i18n="generalSection">Général</h3><p data-i18n="languageDescription">Choisis la langue de l'interface.</p></div></div>
+          <label class="settings-field-label" for="settingsModalLanguage" data-i18n="interfaceLanguage">Langue de l'interface</label>
+          <select id="settingsModalLanguage" class="settings-select">
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="nl">🇳🇱 Nederlands</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="de">🇩🇪 Deutsch</option>
+          </select>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-card-heading"><span class="settings-card-icon">🔔</span><div><h3 data-i18n="notificationsLabel">Notifications</h3><p data-i18n="notificationDescription">Choisis les notifications que TKI peut envoyer.</p></div></div>
+          <div class="setting-row"><span data-i18n="generalNotifications">🔔 Notifications générales</span><button class="toggle active" type="button" data-setting="general" aria-pressed="true">ON</button></div>
+          <div class="setting-row"><span data-i18n="responseNotifications">🤖 Réponses terminées</span><button class="toggle active" type="button" data-setting="responses" aria-pressed="true">ON</button></div>
+          <div class="setting-row"><span data-i18n="newsNotifications">🆕 Nouveautés TKI</span><button class="toggle active" type="button" data-setting="news" aria-pressed="true">ON</button></div>
+          <p class="settings-help" data-i18n="notificationHelp">Les notifications du navigateur demandent son autorisation. Les annonces de nouveautés nécessitent une source d'actualités TKI.</p>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-card-heading"><span class="settings-card-icon">🖥️</span><div><h3 data-i18n="displaySection">Affichage</h3><p data-i18n="displayDescription">Adapte l'apparence à tes préférences.</p></div></div>
+          <div class="setting-row"><span data-i18n="animationLabel">✨ Animations</span><button class="toggle active" type="button" data-setting="animations" aria-pressed="true">ON</button></div>
+          <div class="text-size-setting"><label for="settingsModalTextSize" data-i18n="textSizeLabel">🔤 Taille du texte</label><select id="settingsModalTextSize" class="settings-select"><option value="small" data-i18n="sizeSmall">Petit</option><option value="normal" data-i18n="sizeNormal">Normal</option><option value="large" data-i18n="sizeLarge">Grand</option></select></div>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-card-heading"><span class="settings-card-icon">🔊</span><div><h3 data-i18n="soundSection">Sons</h3><p data-i18n="soundDescription">Active ou coupe le petit signal à la fin d'une réponse.</p></div></div>
+          <div class="setting-row"><span data-i18n="soundLabel">🔊 Sons</span><button class="toggle active" type="button" data-setting="sound" aria-pressed="true">ON</button></div>
+        </section>
+      </div>
+
+      <footer class="settings-modal-footer">
+        <p data-i18n="settingsSavedLocally">Tes préférences sont conservées sur cet appareil.</p>
+        <button id="settingsModalReset" class="reset-button" type="button" data-i18n="resetSettings">🔄 Réinitialiser les paramètres</button>
+      </footer>
+    </section>
   </div>
 
   <!-- =========================
