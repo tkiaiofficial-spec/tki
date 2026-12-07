@@ -2342,3 +2342,418 @@ body.tki-custom-wallpaper::before {
   background: rgba(255, 255, 255, 0.12);
   color: inherit;
 }
+
+
+/* =========================
+   AMÉLIORATIONS TKI — FAVORIS ET PARAMÈTRES
+========================= */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sidebar.open {
+  overflow: hidden;
+}
+
+.history {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 10px 0 12px;
+  padding-right: 2px;
+}
+
+.conversation-group {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.conversation-group:empty,
+.conversation-group #favoriteConversationList:empty {
+  display: block;
+}
+
+.sidebar-settings-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 12px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  background: #f1f1f3;
+  color: #222;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.sidebar-settings-button:hover {
+  background: #e7e7ea;
+  border-color: #d5d5d9;
+}
+
+body.dark-mode .sidebar-settings-button {
+  color: #f5f5f5;
+  background: #252525;
+  border-color: #383838;
+}
+
+body.dark-mode .sidebar-settings-button:hover {
+  background: #303030;
+}
+
+/* Taille appliquée aux deux types de bulles, y compris sur mobile. */
+body.text-small .message { font-size: 14px !important; }
+body.text-normal .message { font-size: 17px !important; }
+body.text-large .message { font-size: 21px !important; }
+
+/* Désactivation réelle des transitions et animations quand le réglage est OFF. */
+body.no-animations *,
+body.no-animations *::before,
+body.no-animations *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* =========================
+   PARAMÈTRES EN GRAND FORMAT
+========================= */
+.settings-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 12, 18, .62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.settings-modal.open {
+  display: flex;
+}
+
+.settings-modal-content {
+  display: flex;
+  flex-direction: column;
+  width: min(980px, 100%);
+  max-height: min(820px, 92vh);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 24px;
+  background: #f8f8fb;
+  color: #171717;
+  box-shadow: 0 28px 90px rgba(0,0,0,.28);
+}
+
+.settings-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 28px 30px 22px;
+  border-bottom: 1px solid #e6e6eb;
+}
+
+.settings-modal-eyebrow {
+  margin: 0 0 7px;
+  color: #777;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.settings-modal-header h2 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 32px);
+}
+
+.settings-modal-subtitle {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.settings-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border: 1px solid #e3e3e8;
+  border-radius: 13px;
+  background: #fff;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.settings-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  overflow-y: auto;
+  padding: 22px 30px;
+}
+
+.settings-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e6e6eb;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.settings-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.settings-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 13px;
+  background: #f0f0f5;
+  font-size: 19px;
+}
+
+.settings-card h3 {
+  margin: 2px 0 5px;
+  font-size: 16px;
+}
+
+.settings-card-heading p {
+  margin: 0;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.settings-field-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #555;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settings-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #dddde5;
+  border-radius: 11px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  font-size: 14px;
+}
+
+.settings-card .setting-row {
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f2;
+  font-size: 13px;
+}
+
+.settings-card .setting-row:last-of-type {
+  border-bottom: 0;
+}
+
+.settings-card .text-size-setting {
+  padding: 13px 0 0;
+  font-size: 13px;
+}
+
+.settings-card .text-size-setting .settings-select {
+  width: auto;
+  min-width: 105px;
+}
+
+.settings-help {
+  margin: 10px 0 0;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.settings-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 30px 24px;
+  border-top: 1px solid #e6e6eb;
+}
+
+.settings-modal-footer p {
+  margin: 0;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.settings-modal-footer .reset-button {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px 13px;
+}
+
+body.dark-mode .settings-modal-content {
+  background: #17181d;
+  color: #f5f5f5;
+  border-color: #35363c;
+}
+
+body.dark-mode .settings-modal-header,
+body.dark-mode .settings-modal-footer {
+  border-color: #33343a;
+}
+
+body.dark-mode .settings-modal-subtitle,
+body.dark-mode .settings-card-heading p,
+body.dark-mode .settings-field-label,
+body.dark-mode .settings-help,
+body.dark-mode .settings-modal-footer p {
+  color: #aaa;
+}
+
+body.dark-mode .settings-card {
+  background: #202126;
+  border-color: #34353b;
+}
+
+body.dark-mode .settings-card-icon {
+  background: #2d2e35;
+}
+
+body.dark-mode .settings-card .setting-row {
+  border-color: #34353b;
+}
+
+body.dark-mode .settings-select,
+body.dark-mode .settings-modal-close {
+  background: #292a30;
+  color: #f5f5f5;
+  border-color: #414249;
+}
+
+body.dark-mode .settings-modal-eyebrow {
+  color: #aaa;
+}
+
+/* =========================
+   FONDS DES THÈMES SAISONNIERS
+   Ajoute les images dans ./assets/themes/ en utilisant ces noms.
+   Le dégradé reste visible en attendant que le fichier image existe.
+========================= */
+body.tki-theme-background-halloween:not(.tki-custom-wallpaper) {
+  --tki-theme-wallpaper: url("./assets/themes/halloween.jpg");
+}
+body.tki-theme-background-christmas:not(.tki-custom-wallpaper) {
+  --tki-theme-wallpaper: url("./assets/themes/christmas.jpg");
+}
+body.tki-theme-background-newyear:not(.tki-custom-wallpaper) {
+  --tki-theme-wallpaper: url("./assets/themes/newyear.jpg");
+}
+body.tki-theme-background-aid:not(.tki-custom-wallpaper) {
+  --tki-theme-wallpaper: url("./assets/themes/aid.jpg");
+}
+
+body.tki-theme-background-halloween:not(.tki-custom-wallpaper),
+body.tki-theme-background-christmas:not(.tki-custom-wallpaper),
+body.tki-theme-background-newyear:not(.tki-custom-wallpaper),
+body.tki-theme-background-aid:not(.tki-custom-wallpaper) {
+  position: relative;
+}
+
+body.tki-theme-background-halloween:not(.tki-custom-wallpaper)::before,
+body.tki-theme-background-christmas:not(.tki-custom-wallpaper)::before,
+body.tki-theme-background-newyear:not(.tki-custom-wallpaper)::before,
+body.tki-theme-background-aid:not(.tki-custom-wallpaper)::before {
+  content: "";
+  position: fixed;
+  inset: -24px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(10, 12, 18, .36), rgba(10, 12, 18, .48)),
+    var(--tki-theme-wallpaper);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+body.tki-theme-background-halloween:not(.tki-custom-wallpaper) .app,
+body.tki-theme-background-christmas:not(.tki-custom-wallpaper) .app,
+body.tki-theme-background-newyear:not(.tki-custom-wallpaper) .app,
+body.tki-theme-background-aid:not(.tki-custom-wallpaper) .app {
+  position: relative;
+  z-index: 1;
+}
+
+body.tki-theme-background-halloween:not(.tki-custom-wallpaper) .topbar,
+body.tki-theme-background-christmas:not(.tki-custom-wallpaper) .topbar,
+body.tki-theme-background-newyear:not(.tki-custom-wallpaper) .topbar,
+body.tki-theme-background-aid:not(.tki-custom-wallpaper) .topbar {
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(10px);
+}
+
+body.dark-mode.tki-theme-background-halloween:not(.tki-custom-wallpaper) .topbar,
+body.dark-mode.tki-theme-background-christmas:not(.tki-custom-wallpaper) .topbar,
+body.dark-mode.tki-theme-background-newyear:not(.tki-custom-wallpaper) .topbar,
+body.dark-mode.tki-theme-background-aid:not(.tki-custom-wallpaper) .topbar {
+  background: rgba(18,18,18,.88);
+}
+
+@media (max-width: 640px) {
+  .settings-modal {
+    padding: 10px;
+    align-items: stretch;
+  }
+  .settings-modal-content {
+    width: 100%;
+    max-height: calc(100vh - 20px);
+    border-radius: 18px;
+  }
+  .settings-modal-header {
+    padding: 20px 18px 15px;
+  }
+  .settings-modal-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .settings-modal-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 16px 18px;
+  }
+  .settings-modal-footer .reset-button {
+    width: 100%;
+  }
+}
