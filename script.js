@@ -1,4 +1,3 @@
-const TKI_APPEARANCE_KEY = "tki_appearance";
 const input = document.querySelector("#messageInput");
 const sendButton = document.querySelector("#sendButton");
 const messages = document.querySelector("#messages");
@@ -8,6 +7,13 @@ const menuButton = document.querySelector("#menuButton");
 const sidebar = document.querySelector("#sidebar");
 const newChatButton = document.querySelector("#newChatButton");
 const conversationList = document.querySelector("#conversationList");
+const favoriteConversationList = document.querySelector("#favoriteConversationList");
+const sidebarSettingsButton = document.querySelector("#sidebarSettingsButton");
+const settingsModal = document.querySelector("#settingsModal");
+const closeSettingsModalButton = document.querySelector("#closeSettingsModal");
+const settingsModalLanguage = document.querySelector("#settingsModalLanguage");
+const settingsModalTextSize = document.querySelector("#settingsModalTextSize");
+const settingsModalResetButton = document.querySelector("#settingsModalReset");
 
 const profileButton = document.querySelector("#profileButton");
 const profilePanel = document.querySelector("#profilePanel");
@@ -18,33 +24,19 @@ const appearanceMenu = document.querySelector("#appearanceMenu");
 const lightTheme = document.querySelector("#lightTheme");
 const darkTheme = document.querySelector("#darkTheme");
 
-
 /* =========================
-   CHARGER LE THÈME MÉMORISÉ
+   SAUVEGARDE DU THÈME CLAIR / SOMBRE
 ========================= */
+const TKI_APPEARANCE_KEY = "tki_appearance";
 
-const savedTheme =
-  localStorage.getItem(
-    TKI_APPEARANCE_KEY
-  );
+const savedAppearance =
+  localStorage.getItem(TKI_APPEARANCE_KEY);
 
-
-if (
-  savedTheme === "dark"
-) {
-
-  document.body.classList.add(
-    "dark-mode"
-  );
-
+if (savedAppearance === "dark") {
+  document.body.classList.add("dark-mode");
 } else {
-
-  document.body.classList.remove(
-    "dark-mode"
-  );
-
+  document.body.classList.remove("dark-mode");
 }
-
 
 const languageButton = document.querySelector("#languageButton");
 const languageMenu = document.querySelector("#languageMenu");
@@ -57,6 +49,331 @@ const settingsMenu = document.querySelector("#settingsMenu");
 
 const textSize = document.querySelector("#textSize");
 const resetSettings = document.querySelector("#resetSettings");
+
+/* =========================
+   PRÉFÉRENCES DE L'APPLICATION
+========================= */
+const TKI_APP_SETTINGS_KEY = "tki_app_settings_v1";
+const DEFAULT_APP_SETTINGS = {
+  language: "fr",
+  general: true,
+  responses: true,
+  news: true,
+  sound: true,
+  animations: true,
+  textSize: "normal"
+};
+
+const APP_TRANSLATIONS = {
+  fr: {
+    loginGoogle: "🔐 Se connecter avec Google", logoutGoogle: "🚪 Se déconnecter", welcomeHelper: "comment puis-je vous aider ?", guestUser: "Utilisateur", appearance: "🎨 Apparence", lightMode: "☀️ Clair", darkMode: "🌙 Sombre",
+    customization: "🎨 Personnalisation", languageLabel: "🌍 Langue", notificationsLabel: "🔔 Notifications", settingsLabel: "⚙️ Paramètres",
+    generalNotifications: "🔔 Notifications générales", responseNotifications: "🤖 Réponses terminées", newsNotifications: "🆕 Nouveautés TKI",
+    soundLabel: "🔊 Sons", animationLabel: "✨ Animations", textSizeLabel: "🔤 Taille du texte", sizeSmall: "Petit", sizeNormal: "Normal", sizeLarge: "Grand",
+    resetSettings: "🔄 Réinitialiser les paramètres", newDiscussion: "＋ Nouvelle discussion", favoritesTitle: "⭐ Favoris", discussionsTitle: "Discussions",
+    fullSettingsTitle: "⚙️ Paramètres", settingsSubtitle: "Personnalise le fonctionnement de TKI.", generalSection: "Général", languageDescription: "Choisis la langue de l'interface.", interfaceLanguage: "Langue de l'interface",
+    notificationDescription: "Choisis les notifications que TKI peut envoyer.", notificationHelp: "Les notifications du navigateur demandent son autorisation. Les annonces de nouveautés nécessitent une source d'actualités TKI.",
+    displaySection: "Affichage", displayDescription: "Adapte l'apparence à tes préférences.", soundSection: "Sons", soundDescription: "Active ou coupe le signal à la fin d'une réponse.", settingsSavedLocally: "Tes préférences sont conservées sur cet appareil.",
+    questionPlaceholder: "Posez votre question...", addImage: "Ajouter une image", webSearchDisabled: "Recherche Internet désactivée", sendLabel: "Envoyer", removeImage: "Retirer l'image", closeLabel: "Fermer",
+    removeFavorite: "⭐ Retirer des favoris", addFavorite: "⭐ Ajouter aux favoris", renameConversation: "✏️ Renommer", deleteConversation: "🗑️ Effacer la conversation", renamePrompt: "Nouveau nom de la conversation :", untitledConversation: "Nouvelle conversation", sourcesUsed: "🌐 Sources utilisées"
+  },
+  en: {
+    loginGoogle: "🔐 Sign in with Google", logoutGoogle: "🚪 Sign out", welcomeHelper: "how can I help you?", guestUser: "User", appearance: "🎨 Appearance", lightMode: "☀️ Light", darkMode: "🌙 Dark",
+    customization: "🎨 Personalization", languageLabel: "🌍 Language", notificationsLabel: "🔔 Notifications", settingsLabel: "⚙️ Settings",
+    generalNotifications: "🔔 General notifications", responseNotifications: "🤖 Responses completed", newsNotifications: "🆕 TKI news",
+    soundLabel: "🔊 Sounds", animationLabel: "✨ Animations", textSizeLabel: "🔤 Text size", sizeSmall: "Small", sizeNormal: "Normal", sizeLarge: "Large",
+    resetSettings: "🔄 Reset settings", newDiscussion: "＋ New chat", favoritesTitle: "⭐ Favorites", discussionsTitle: "Chats",
+    fullSettingsTitle: "⚙️ Settings", settingsSubtitle: "Customize how TKI works.", generalSection: "General", languageDescription: "Choose the interface language.", interfaceLanguage: "Interface language",
+    notificationDescription: "Choose which notifications TKI can send.", notificationHelp: "Browser notifications require permission. News alerts need a TKI news source to be connected.",
+    displaySection: "Display", displayDescription: "Adjust the interface to your preferences.", soundSection: "Sound", soundDescription: "Play or mute the signal when a response finishes.", settingsSavedLocally: "Your preferences are saved on this device.",
+    questionPlaceholder: "Ask your question...", addImage: "Add an image", webSearchDisabled: "Web search is disabled", sendLabel: "Send", removeImage: "Remove image", closeLabel: "Close",
+    removeFavorite: "⭐ Remove from favorites", addFavorite: "⭐ Add to favorites", renameConversation: "✏️ Rename", deleteConversation: "🗑️ Delete conversation", renamePrompt: "New conversation name:", untitledConversation: "New conversation", sourcesUsed: "🌐 Sources used"
+  },
+  nl: {
+    loginGoogle: "🔐 Inloggen met Google", logoutGoogle: "🚪 Uitloggen", welcomeHelper: "waarmee kan ik je helpen?", guestUser: "Gebruiker", appearance: "🎨 Uiterlijk", lightMode: "☀️ Licht", darkMode: "🌙 Donker",
+    customization: "🎨 Personalisatie", languageLabel: "🌍 Taal", notificationsLabel: "🔔 Meldingen", settingsLabel: "⚙️ Instellingen",
+    generalNotifications: "🔔 Algemene meldingen", responseNotifications: "🤖 Antwoorden voltooid", newsNotifications: "🆕 TKI-nieuws",
+    soundLabel: "🔊 Geluiden", animationLabel: "✨ Animaties", textSizeLabel: "🔤 Tekstgrootte", sizeSmall: "Klein", sizeNormal: "Normaal", sizeLarge: "Groot",
+    resetSettings: "🔄 Instellingen resetten", newDiscussion: "＋ Nieuw gesprek", favoritesTitle: "⭐ Favorieten", discussionsTitle: "Gesprekken",
+    fullSettingsTitle: "⚙️ Instellingen", settingsSubtitle: "Pas de werking van TKI aan.", generalSection: "Algemeen", languageDescription: "Kies de taal van de interface.", interfaceLanguage: "Interfacetaal",
+    notificationDescription: "Kies welke meldingen TKI mag sturen.", notificationHelp: "Browsermeldingen vereisen toestemming. Nieuwswaarschuwingen vereisen een gekoppelde TKI-nieuwsbron.",
+    displaySection: "Weergave", displayDescription: "Pas de interface aan je voorkeuren aan.", soundSection: "Geluid", soundDescription: "Speel het signaal aan het einde van een antwoord af of demp het.", settingsSavedLocally: "Je voorkeuren worden op dit apparaat bewaard.",
+    questionPlaceholder: "Stel je vraag...", addImage: "Afbeelding toevoegen", webSearchDisabled: "Zoeken op internet is uitgeschakeld", sendLabel: "Verzenden", removeImage: "Afbeelding verwijderen", closeLabel: "Sluiten",
+    removeFavorite: "⭐ Uit favorieten verwijderen", addFavorite: "⭐ Aan favorieten toevoegen", renameConversation: "✏️ Naam wijzigen", deleteConversation: "🗑️ Gesprek verwijderen", renamePrompt: "Nieuwe naam voor het gesprek:", untitledConversation: "Nieuw gesprek", sourcesUsed: "🌐 Gebruikte bronnen"
+  },
+  es: {
+    loginGoogle: "🔐 Iniciar sesión con Google", logoutGoogle: "🚪 Cerrar sesión", welcomeHelper: "¿cómo puedo ayudarte?", guestUser: "Usuario", appearance: "🎨 Apariencia", lightMode: "☀️ Claro", darkMode: "🌙 Oscuro",
+    customization: "🎨 Personalización", languageLabel: "🌍 Idioma", notificationsLabel: "🔔 Notificaciones", settingsLabel: "⚙️ Ajustes",
+    generalNotifications: "🔔 Notificaciones generales", responseNotifications: "🤖 Respuestas finalizadas", newsNotifications: "🆕 Novedades de TKI",
+    soundLabel: "🔊 Sonidos", animationLabel: "✨ Animaciones", textSizeLabel: "🔤 Tamaño del texto", sizeSmall: "Pequeño", sizeNormal: "Normal", sizeLarge: "Grande",
+    resetSettings: "🔄 Restablecer ajustes", newDiscussion: "＋ Nueva conversación", favoritesTitle: "⭐ Favoritos", discussionsTitle: "Conversaciones",
+    fullSettingsTitle: "⚙️ Ajustes", settingsSubtitle: "Personaliza el funcionamiento de TKI.", generalSection: "General", languageDescription: "Elige el idioma de la interfaz.", interfaceLanguage: "Idioma de la interfaz",
+    notificationDescription: "Elige qué notificaciones puede enviar TKI.", notificationHelp: "Las notificaciones del navegador requieren permiso. Los avisos de novedades necesitan una fuente de noticias de TKI conectada.",
+    displaySection: "Pantalla", displayDescription: "Adapta la interfaz a tus preferencias.", soundSection: "Sonido", soundDescription: "Activa o silencia la señal al terminar una respuesta.", settingsSavedLocally: "Tus preferencias se guardan en este dispositivo.",
+    questionPlaceholder: "Escribe tu pregunta...", addImage: "Añadir una imagen", webSearchDisabled: "Búsqueda web desactivada", sendLabel: "Enviar", removeImage: "Quitar imagen", closeLabel: "Cerrar",
+    removeFavorite: "⭐ Quitar de favoritos", addFavorite: "⭐ Añadir a favoritos", renameConversation: "✏️ Renombrar", deleteConversation: "🗑️ Eliminar conversación", renamePrompt: "Nuevo nombre de la conversación:", untitledConversation: "Nueva conversación", sourcesUsed: "🌐 Fuentes utilizadas"
+  },
+  de: {
+    loginGoogle: "🔐 Mit Google anmelden", logoutGoogle: "🚪 Abmelden", welcomeHelper: "wie kann ich dir helfen?", guestUser: "Benutzer", appearance: "🎨 Darstellung", lightMode: "☀️ Hell", darkMode: "🌙 Dunkel",
+    customization: "🎨 Personalisierung", languageLabel: "🌍 Sprache", notificationsLabel: "🔔 Benachrichtigungen", settingsLabel: "⚙️ Einstellungen",
+    generalNotifications: "🔔 Allgemeine Benachrichtigungen", responseNotifications: "🤖 Antworten abgeschlossen", newsNotifications: "🆕 TKI-Neuigkeiten",
+    soundLabel: "🔊 Töne", animationLabel: "✨ Animationen", textSizeLabel: "🔤 Textgröße", sizeSmall: "Klein", sizeNormal: "Normal", sizeLarge: "Groß",
+    resetSettings: "🔄 Einstellungen zurücksetzen", newDiscussion: "＋ Neuer Chat", favoritesTitle: "⭐ Favoriten", discussionsTitle: "Chats",
+    fullSettingsTitle: "⚙️ Einstellungen", settingsSubtitle: "Passe die Funktionsweise von TKI an.", generalSection: "Allgemein", languageDescription: "Wähle die Sprache der Oberfläche.", interfaceLanguage: "Sprache der Oberfläche",
+    notificationDescription: "Wähle, welche Benachrichtigungen TKI senden darf.", notificationHelp: "Browserbenachrichtigungen benötigen eine Berechtigung. Neuigkeiten benötigen eine verbundene TKI-Newsquelle.",
+    displaySection: "Anzeige", displayDescription: "Passe die Oberfläche an deine Wünsche an.", soundSection: "Ton", soundDescription: "Aktiviere oder deaktiviere den Ton am Ende einer Antwort.", settingsSavedLocally: "Deine Einstellungen werden auf diesem Gerät gespeichert.",
+    questionPlaceholder: "Stelle deine Frage...", addImage: "Bild hinzufügen", webSearchDisabled: "Websuche deaktiviert", sendLabel: "Senden", removeImage: "Bild entfernen", closeLabel: "Schließen",
+    removeFavorite: "⭐ Aus Favoriten entfernen", addFavorite: "⭐ Zu Favoriten hinzufügen", renameConversation: "✏️ Umbenennen", deleteConversation: "🗑️ Unterhaltung löschen", renamePrompt: "Neuer Name der Unterhaltung:", untitledConversation: "Neue Unterhaltung", sourcesUsed: "🌐 Verwendete Quellen"
+  }
+};
+
+const MORE_TRANSLATIONS = {
+  fr: {
+    myAccount:"Mon compte", customizationModalTitle:"🎨 Personnalisation", customizationIntro:"Personnalise l'apparence de TKI.", themeSection:"🌟 Thèmes TKI", themeDescription:"Choisis une ambiance prédéfinie pour TKI.", classicTheme:"TKI classique", halloweenTheme:"Halloween", christmasTheme:"Noël", newyearTheme:"Nouvel An", aidTheme:"Aïd", wallpaperLabel:"Fond d'écran", bubbleSection:"💬 Couleur des bulles", bubbleDescription:"Choisis une couleur prédéfinie pour tes messages.", goldColor:"Or", blueColor:"Bleu", greenColor:"Vert", purpleColor:"Violet", redColor:"Rouge", advancedPersonalization:"⭐ Personnalisation avancée", proDescription:"Débloque davantage de possibilités avec TKI Pro.", customWallpaperTitle:"🖼️ Fond d'écran personnalisé", customWallpaperDescription:"Utilise ta propre image comme arrière-plan de TKI.", chooseImage:"🖼️ Choisir une image", removeButton:"Retirer", customColorsTitle:"🎨 Couleurs personnalisées", customColorsDescription:"Choisis librement les couleurs de tes bulles.", myBubbleLabel:"Moi", aiBubbleLabel:"TKI", accentColorTitle:"✨ Couleur principale de TKI", accentColorDescription:"Personnalise la couleur principale de l'interface.", colorLabel:"Couleur", imageIconTitle:"🖼️ Icône Image", imageIconDescription:"Choisis l'icône utilisée pour envoyer une image.", optionImage:"🖼️ Image", optionCamera:"📷 Appareil photo", optionLandscape:"🌄 Paysage", optionCreative:"🎨 Créatif", webIconTitle:"🌐 Icône Internet", webIconDescription:"Choisis l'icône utilisée pour la recherche Internet.", optionInternet:"🌐 Internet", optionSearch:"🔎 Recherche", optionWeb:"🕸️ Web", optionComputer:"💻 Ordinateur", resetCustomization:"🔄 Réinitialiser", doneLabel:"Terminé", welcomeGreeting:"Bonjour,", deleteConfirm:"Supprimer cette conversation ?", deleteError:"Impossible de supprimer la conversation."
+  },
+  en: {
+    myAccount:"My account", customizationModalTitle:"🎨 Personalization", customizationIntro:"Personalize TKI's appearance.", themeSection:"🌟 TKI themes", themeDescription:"Choose a predefined look for TKI.", classicTheme:"Classic TKI", halloweenTheme:"Halloween", christmasTheme:"Christmas", newyearTheme:"New Year", aidTheme:"Eid", wallpaperLabel:"Wallpaper", bubbleSection:"💬 Bubble colors", bubbleDescription:"Choose a preset color for your messages.", goldColor:"Gold", blueColor:"Blue", greenColor:"Green", purpleColor:"Purple", redColor:"Red", advancedPersonalization:"⭐ Advanced personalization", proDescription:"Unlock more possibilities with TKI Pro.", customWallpaperTitle:"🖼️ Custom wallpaper", customWallpaperDescription:"Use your own image as TKI's background.", chooseImage:"🖼️ Choose an image", removeButton:"Remove", customColorsTitle:"🎨 Custom colors", customColorsDescription:"Choose the colors of your message bubbles.", myBubbleLabel:"Me", aiBubbleLabel:"TKI", accentColorTitle:"✨ TKI accent color", accentColorDescription:"Customize the interface's main color.", colorLabel:"Color", imageIconTitle:"🖼️ Image icon", imageIconDescription:"Choose the icon used to send an image.", optionImage:"🖼️ Image", optionCamera:"📷 Camera", optionLandscape:"🌄 Landscape", optionCreative:"🎨 Creative", webIconTitle:"🌐 Web icon", webIconDescription:"Choose the icon used for web search.", optionInternet:"🌐 Internet", optionSearch:"🔎 Search", optionWeb:"🕸️ Web", optionComputer:"💻 Computer", resetCustomization:"🔄 Reset", doneLabel:"Done", welcomeGreeting:"Hello,", deleteConfirm:"Delete this conversation?", deleteError:"Unable to delete the conversation."
+  },
+  nl: {
+    myAccount:"Mijn account", customizationModalTitle:"🎨 Personalisatie", customizationIntro:"Pas het uiterlijk van TKI aan.", themeSection:"🌟 TKI-thema's", themeDescription:"Kies een vooraf ingestelde stijl voor TKI.", classicTheme:"Klassieke TKI", halloweenTheme:"Halloween", christmasTheme:"Kerstmis", newyearTheme:"Nieuwjaar", aidTheme:"Eid", wallpaperLabel:"Achtergrond", bubbleSection:"💬 Tekstballonkleuren", bubbleDescription:"Kies een vooraf ingestelde kleur voor je berichten.", goldColor:"Goud", blueColor:"Blauw", greenColor:"Groen", purpleColor:"Paars", redColor:"Rood", advancedPersonalization:"⭐ Geavanceerde personalisatie", proDescription:"Ontgrendel meer mogelijkheden met TKI Pro.", customWallpaperTitle:"🖼️ Eigen achtergrond", customWallpaperDescription:"Gebruik je eigen afbeelding als achtergrond voor TKI.", chooseImage:"🖼️ Afbeelding kiezen", removeButton:"Verwijderen", customColorsTitle:"🎨 Eigen kleuren", customColorsDescription:"Kies zelf de kleuren van je berichten.", myBubbleLabel:"Ik", aiBubbleLabel:"TKI", accentColorTitle:"✨ Hoofdkleur van TKI", accentColorDescription:"Pas de hoofdkleur van de interface aan.", colorLabel:"Kleur", imageIconTitle:"🖼️ Afbeeldingspictogram", imageIconDescription:"Kies het pictogram om een afbeelding te versturen.", optionImage:"🖼️ Afbeelding", optionCamera:"📷 Camera", optionLandscape:"🌄 Landschap", optionCreative:"🎨 Creatief", webIconTitle:"🌐 Internetpictogram", webIconDescription:"Kies het pictogram voor internetzoeken.", optionInternet:"🌐 Internet", optionSearch:"🔎 Zoeken", optionWeb:"🕸️ Web", optionComputer:"💻 Computer", resetCustomization:"🔄 Resetten", doneLabel:"Klaar", welcomeGreeting:"Hallo,", deleteConfirm:"Dit gesprek verwijderen?", deleteError:"Het gesprek kan niet worden verwijderd."
+  },
+  es: {
+    myAccount:"Mi cuenta", customizationModalTitle:"🎨 Personalización", customizationIntro:"Personaliza el aspecto de TKI.", themeSection:"🌟 Temas de TKI", themeDescription:"Elige un estilo predeterminado para TKI.", classicTheme:"TKI clásico", halloweenTheme:"Halloween", christmasTheme:"Navidad", newyearTheme:"Año Nuevo", aidTheme:"Eid", wallpaperLabel:"Fondo de pantalla", bubbleSection:"💬 Color de los mensajes", bubbleDescription:"Elige un color predeterminado para tus mensajes.", goldColor:"Dorado", blueColor:"Azul", greenColor:"Verde", purpleColor:"Morado", redColor:"Rojo", advancedPersonalization:"⭐ Personalización avanzada", proDescription:"Desbloquea más posibilidades con TKI Pro.", customWallpaperTitle:"🖼️ Fondo personalizado", customWallpaperDescription:"Usa tu propia imagen como fondo de TKI.", chooseImage:"🖼️ Elegir imagen", removeButton:"Quitar", customColorsTitle:"🎨 Colores personalizados", customColorsDescription:"Elige los colores de tus mensajes.", myBubbleLabel:"Yo", aiBubbleLabel:"TKI", accentColorTitle:"✨ Color principal de TKI", accentColorDescription:"Personaliza el color principal de la interfaz.", colorLabel:"Color", imageIconTitle:"🖼️ Icono de imagen", imageIconDescription:"Elige el icono para enviar una imagen.", optionImage:"🖼️ Imagen", optionCamera:"📷 Cámara", optionLandscape:"🌄 Paisaje", optionCreative:"🎨 Creativo", webIconTitle:"🌐 Icono de Internet", webIconDescription:"Elige el icono para la búsqueda web.", optionInternet:"🌐 Internet", optionSearch:"🔎 Buscar", optionWeb:"🕸️ Web", optionComputer:"💻 Ordenador", resetCustomization:"🔄 Restablecer", doneLabel:"Listo", welcomeGreeting:"Hola,", deleteConfirm:"¿Eliminar esta conversación?", deleteError:"No se ha podido eliminar la conversación."
+  },
+  de: {
+    myAccount:"Mein Konto", customizationModalTitle:"🎨 Personalisierung", customizationIntro:"Passe das Erscheinungsbild von TKI an.", themeSection:"🌟 TKI-Themen", themeDescription:"Wähle ein voreingestelltes TKI-Design.", classicTheme:"Klassisches TKI", halloweenTheme:"Halloween", christmasTheme:"Weihnachten", newyearTheme:"Neujahr", aidTheme:"Eid", wallpaperLabel:"Hintergrundbild", bubbleSection:"💬 Nachrichtenfarben", bubbleDescription:"Wähle eine voreingestellte Farbe für deine Nachrichten.", goldColor:"Gold", blueColor:"Blau", greenColor:"Grün", purpleColor:"Lila", redColor:"Rot", advancedPersonalization:"⭐ Erweiterte Personalisierung", proDescription:"Schalte weitere Möglichkeiten mit TKI Pro frei.", customWallpaperTitle:"🖼️ Eigenes Hintergrundbild", customWallpaperDescription:"Verwende dein eigenes Bild als TKI-Hintergrund.", chooseImage:"🖼️ Bild auswählen", removeButton:"Entfernen", customColorsTitle:"🎨 Eigene Farben", customColorsDescription:"Wähle die Farben deiner Nachrichtenblasen.", myBubbleLabel:"Ich", aiBubbleLabel:"TKI", accentColorTitle:"✨ TKI-Hauptfarbe", accentColorDescription:"Passe die Hauptfarbe der Oberfläche an.", colorLabel:"Farbe", imageIconTitle:"🖼️ Bildsymbol", imageIconDescription:"Wähle das Symbol zum Senden eines Bildes.", optionImage:"🖼️ Bild", optionCamera:"📷 Kamera", optionLandscape:"🌄 Landschaft", optionCreative:"🎨 Kreativ", webIconTitle:"🌐 Internetsymbol", webIconDescription:"Wähle das Symbol für die Websuche.", optionInternet:"🌐 Internet", optionSearch:"🔎 Suche", optionWeb:"🕸️ Web", optionComputer:"💻 Computer", resetCustomization:"🔄 Zurücksetzen", doneLabel:"Fertig", welcomeGreeting:"Hallo,", deleteConfirm:"Diese Unterhaltung löschen?", deleteError:"Die Unterhaltung konnte nicht gelöscht werden."
+  }
+};
+
+function loadAppSettings() {
+  try {
+    const saved = localStorage.getItem(TKI_APP_SETTINGS_KEY);
+    const parsed = saved ? JSON.parse(saved) : {};
+    return {
+      ...DEFAULT_APP_SETTINGS,
+      ...(parsed && typeof parsed === "object" ? parsed : {}),
+      language: ["fr", "en", "nl", "es", "de"].includes(parsed.language) ? parsed.language : "fr",
+      textSize: ["small", "normal", "large"].includes(parsed.textSize) ? parsed.textSize : "normal"
+    };
+  } catch (error) {
+    console.warn("Impossible de charger les préférences TKI :", error);
+    return { ...DEFAULT_APP_SETTINGS };
+  }
+}
+
+let appSettings = loadAppSettings();
+
+function saveAppSettings() {
+  try {
+    localStorage.setItem(TKI_APP_SETTINGS_KEY, JSON.stringify(appSettings));
+  } catch (error) {
+    console.warn("Impossible d'enregistrer les préférences TKI :", error);
+  }
+}
+
+function translate(key) {
+  const language = appSettings.language || "fr";
+  return (MORE_TRANSLATIONS[language] && MORE_TRANSLATIONS[language][key]) ||
+    (APP_TRANSLATIONS[language] && APP_TRANSLATIONS[language][key]) ||
+    (MORE_TRANSLATIONS.fr && MORE_TRANSLATIONS.fr[key]) ||
+    APP_TRANSLATIONS.fr[key] || key;
+}
+
+function applyLanguage() {
+  const language = appSettings.language || "fr";
+  const translations = {
+    ...APP_TRANSLATIONS.fr,
+    ...(APP_TRANSLATIONS[language] || {}),
+    ...(MORE_TRANSLATIONS.fr || {}),
+    ...(MORE_TRANSLATIONS[language] || {})
+  };
+  document.documentElement.lang = language;
+
+  document.querySelectorAll("[data-i18n]").forEach(function(element) {
+    const key = element.dataset.i18n;
+    const value = translations[key];
+    if (!value) return;
+    if (key === "loginGoogle") {
+      const loggedIn = typeof auth !== "undefined" && !!auth.currentUser;
+      element.textContent = loggedIn ? (translations.logoutGoogle || "🚪 Sign out") : value;
+    } else if (key === "myAccount" && typeof auth !== "undefined" && auth.currentUser) {
+      /* Ne pas remplacer l'adresse e-mail du compte par le libellé « Mon compte ». */
+      return;
+    } else if (key === "welcomeGreeting") {
+      const userName = element.querySelector("#username");
+      let displayedName = userName ? userName.textContent : "";
+      if (!(typeof auth !== "undefined" && auth.currentUser)) {
+        displayedName = translations.welcomeHelper || displayedName;
+      }
+      element.textContent = value + " ";
+      const rebuiltName = document.createElement("span");
+      rebuiltName.id = "username";
+      rebuiltName.textContent = displayedName;
+      element.appendChild(rebuiltName);
+      element.appendChild(document.createTextNode(" ✨"));
+    } else {
+      element.textContent = value;
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(function(element) {
+    const key = element.dataset.i18nPlaceholder;
+    const value = translations[key] || APP_TRANSLATIONS.fr[key];
+    if (value) element.setAttribute("placeholder", value);
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach(function(element) {
+    const key = element.dataset.i18nTitle;
+    const value = translations[key] || APP_TRANSLATIONS.fr[key];
+    if (value) element.setAttribute("title", value);
+  });
+
+  document.querySelectorAll("[data-i18n-aria-label]").forEach(function(element) {
+    const key = element.dataset.i18nAriaLabel;
+    const value = translations[key] || APP_TRANSLATIONS.fr[key];
+    if (value) element.setAttribute("aria-label", value);
+  });
+
+  document.querySelectorAll(".language-option").forEach(function(option) {
+    option.classList.toggle("selected", option.dataset.language === language);
+    option.setAttribute("aria-pressed", String(option.dataset.language === language));
+  });
+
+  if (settingsModalLanguage) settingsModalLanguage.value = language;
+}
+
+function syncAppSettingsControls() {
+  document.querySelectorAll(".toggle[data-setting]").forEach(function(toggle) {
+    const key = toggle.dataset.setting;
+    const enabled = appSettings[key] === true;
+    toggle.classList.toggle("active", enabled);
+    toggle.textContent = enabled ? "ON" : "OFF";
+    toggle.setAttribute("aria-pressed", String(enabled));
+  });
+
+  if (textSize) textSize.value = appSettings.textSize;
+  if (settingsModalTextSize) settingsModalTextSize.value = appSettings.textSize;
+}
+
+function applyAppSettings() {
+  document.body.classList.remove("text-small", "text-normal", "text-large");
+  document.body.classList.add("text-" + appSettings.textSize);
+  document.body.classList.toggle("no-animations", appSettings.animations !== true);
+  syncAppSettingsControls();
+  applyLanguage();
+}
+
+async function askForNotificationPermission() {
+  if (!("Notification" in window)) {
+    alert(appSettings.language === "fr"
+      ? "Ce navigateur ne prend pas en charge les notifications."
+      : appSettings.language === "nl"
+        ? "Deze browser ondersteunt geen meldingen."
+        : appSettings.language === "es"
+          ? "Este navegador no admite notificaciones."
+          : appSettings.language === "de"
+            ? "Dieser Browser unterstützt keine Benachrichtigungen."
+            : "This browser does not support notifications.");
+    return false;
+  }
+
+  if (Notification.permission === "granted") return true;
+  if (Notification.permission === "denied") {
+    alert(appSettings.language === "fr"
+      ? "Les notifications sont bloquées dans les paramètres du navigateur."
+      : appSettings.language === "nl"
+        ? "Meldingen zijn geblokkeerd in de browserinstellingen."
+        : appSettings.language === "es"
+          ? "Las notificaciones están bloqueadas en el navegador."
+          : appSettings.language === "de"
+            ? "Benachrichtigungen sind in den Browsereinstellungen blockiert."
+            : "Notifications are blocked in your browser settings.");
+    return false;
+  }
+
+  try {
+    const permission = await Notification.requestPermission();
+    return permission === "granted";
+  } catch (error) {
+    console.warn("Demande d'autorisation des notifications impossible :", error);
+    return false;
+  }
+}
+
+function playResponseCompletionSound() {
+  if (appSettings.sound !== true) return;
+
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    const context = new AudioContextClass();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(660, context.currentTime);
+    gain.gain.setValueAtTime(0.0001, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.055, context.currentTime + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.22);
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + 0.23);
+    oscillator.addEventListener("ended", function() { context.close(); }, { once: true });
+  } catch (error) {
+    console.debug("Le son de fin de réponse n'a pas pu être joué :", error);
+  }
+}
+
+function handleResponseCompleted(responseText) {
+  playResponseCompletionSound();
+  if (
+    !document.hidden ||
+    appSettings.general !== true ||
+    appSettings.responses !== true ||
+    !("Notification" in window) ||
+    Notification.permission !== "granted"
+  ) return;
+
+  try {
+    new Notification("TKI", {
+      body: String(responseText || "").slice(0, 150) || "TKI a terminé une réponse.",
+      tag: "tki-response-complete"
+    });
+  } catch (error) {
+    console.debug("La notification TKI n'a pas pu être affichée :", error);
+  }
+}
+
+function openSettingsModal() {
+  if (!settingsModal) return;
+  if (sidebar) sidebar.classList.remove("open");
+  if (profilePanel) profilePanel.classList.remove("open");
+  if (appearanceMenu) appearanceMenu.classList.remove("open");
+  if (languageMenu) languageMenu.classList.remove("open");
+  if (notificationMenu) notificationMenu.classList.remove("open");
+  if (settingsMenu) settingsMenu.classList.remove("open");
+  syncAppSettingsControls();
+  settingsModal.classList.add("open");
+  settingsModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("settings-modal-open");
+  if (closeSettingsModalButton) closeSettingsModalButton.focus();
+}
+
+function closeSettingsModal() {
+  if (!settingsModal) return;
+  settingsModal.classList.remove("open");
+  settingsModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("settings-modal-open");
+}
+
+function resetAppSettings() {
+  appSettings = { ...DEFAULT_APP_SETTINGS };
+  saveAppSettings();
+  document.body.classList.remove("dark-mode");
+  localStorage.setItem(TKI_APPEARANCE_KEY, "light");
+  applyAppSettings();
+}
+
 
 
 /* =========================
@@ -575,13 +892,6 @@ function loadTKIPersonalization() {
       ...DEFAULT_PERSONALIZATION,
       ...(parsed || {})
     };
-    tkiPersonalization.wallpaperBlur = Math.max(
-  0,
-  Math.min(
-    100,
-    Number(tkiPersonalization.wallpaperBlur) || 0
-  )
-);
 
     /*
       MIGRATION :
@@ -780,36 +1090,26 @@ function applyTKIPersonalization() {
     body.style.removeProperty("--tki-accent");
   }
 
- if (
+  if (
     isTKIPro() &&
     tkiPersonalization.wallpaper
   ) {
     body.classList.add("tki-custom-wallpaper");
-
     body.style.setProperty(
       "--tki-wallpaper",
       `url("${tkiPersonalization.wallpaper}")`
     );
-
-    const wallpaperBlur = Math.max(
-      0,
-      Math.min(
-        100,
-        Number(tkiPersonalization.wallpaperBlur) || 0
-      )
-    );
-
-    body.style.setProperty(
-      "--tki-wallpaper-blur",
-      `${wallpaperBlur / 5}px`
-    );
   } else {
     body.classList.remove("tki-custom-wallpaper");
-
     body.style.removeProperty("--tki-wallpaper");
-    body.style.removeProperty("--tki-wallpaper-blur");
   }
 
+  /* Conserver le réglage de flou du fond PRO, entre 0 et 100 px. */
+  const savedWallpaperBlur = Number(tkiPersonalization.wallpaperBlur);
+  const wallpaperBlur = Number.isFinite(savedWallpaperBlur)
+    ? Math.max(0, Math.min(100, savedWallpaperBlur))
+    : 0;
+  body.style.setProperty("--tki-wallpaper-blur", wallpaperBlur + "px");
 
   if (imageButton) {
     imageButton.textContent =
@@ -1120,69 +1420,6 @@ if (wallpaperButton && wallpaperInput) {
     reader.readAsDataURL(file);
   });
 }
-/* JAUGE DE FLOU DU FOND D'ÉCRAN PRO */
-(function() {
-  const wallpaperButton = document.getElementById("wallpaperButton");
-
-  if (!wallpaperButton || document.getElementById("wallpaperBlurControl")) {
-    return;
-  }
-
-  const container = document.createElement("div");
-  container.id = "wallpaperBlurControl";
-  container.style.marginTop = "12px";
-
-  container.innerHTML = `
-    <label for="wallpaperBlurSlider"
-      style="display:block; margin-bottom:8px;">
-      Flou du fond d’écran ⭐ PRO
-      <span id="wallpaperBlurValue">0</span>
-    </label>
-    <input
-      id="wallpaperBlurSlider"
-      type="range"
-      min="0"
-      max="100"
-      step="1"
-      value="0"
-      style="width:100%; cursor:pointer;"
-    >
-  `;
-
-  document
-  .querySelector("#wallpaperButton")
-  .closest(".custom-pro-option")
-  .appendChild(container);
-
-  const slider = document.getElementById("wallpaperBlurSlider");
-  const value = document.getElementById("wallpaperBlurValue");
-
-  function syncWallpaperBlur() {
-    const blur = Math.max(
-      0,
-      Math.min(100, Number(tkiPersonalization.wallpaperBlur) || 0)
-    );
-
-    slider.value = blur;
-    value.textContent = blur + "%";
-  }
-
-  slider.addEventListener("input", function() {
-    if (!isTKIPro()) {
-      alert("Le flou du fond d’écran est réservé à TKI Pro.");
-      syncWallpaperBlur();
-      return;
-    }
-
-    tkiPersonalization.wallpaperBlur = Number(slider.value);
-    value.textContent = slider.value + "%";
-
-    saveTKIPersonalization();
-    applyTKIPersonalization();
-  });
-
-  syncWallpaperBlur();
-})();
 
 
 if (removeWallpaperButton) {
@@ -1338,24 +1575,16 @@ if (resetCustomizationButton) {
       return;
     }
 
+    /* La réinitialisation complète remet aussi le thème en clair. */
+    document.body.classList.remove("dark-mode");
+    localStorage.setItem(TKI_APPEARANCE_KEY, "light");
+
     tkiPersonalization = {
       ...DEFAULT_PERSONALIZATION,
       themeBackgrounds: {
         ...DEFAULT_PERSONALIZATION.themeBackgrounds
       }
     };
-
-
-    /* RETOUR AU MODE CLAIR */
-    document.body.classList.remove(
-      "dark-mode"
-    );
-
-    localStorage.setItem(
-      TKI_APPEARANCE_KEY,
-      "light"
-    );
-
 
     if (wallpaperInput) {
       wallpaperInput.value = "";
@@ -2673,7 +2902,7 @@ auth.onAuthStateChanged(
 
       profileName.textContent =
         user.displayName ||
-        "Utilisateur";
+        translate("guestUser");
 
 
       profileEmail.textContent =
@@ -2682,7 +2911,7 @@ auth.onAuthStateChanged(
 
 
       googleLoginButton.textContent =
-        "🚪 Se déconnecter";
+        translate("logoutGoogle");
 
 
       updateProfileAvatar(
@@ -2694,7 +2923,8 @@ auth.onAuthStateChanged(
         AFFICHAGE IMMÉDIAT DU PLAN
 
         Dès que Firebase confirme que l'utilisateur
-        est connecté, le badge Free apparaît immédiatement.
+        est connecté, le badge Free apparaît
+        immédiatement.
 
         Ensuite, TKI demande le vrai statut au serveur.
         Si le compte est Pro, le badge devient
@@ -2789,7 +3019,7 @@ auth.onAuthStateChanged(
           ? user.displayName
               .trim()
               .split(" ")[0]
-          : "Utilisateur";
+          : translate("guestUser");
 
 
       if (username) {
@@ -2821,11 +3051,11 @@ auth.onAuthStateChanged(
 
 
       profileEmail.textContent =
-        "Mon compte";
+        translate("myAccount");
 
 
       googleLoginButton.textContent =
-        "🔐 Se connecter avec Google";
+        translate("loginGoogle");
 
 
       updateProfileAvatar(
@@ -2839,7 +3069,7 @@ auth.onAuthStateChanged(
       if (username) {
 
         username.textContent =
-          "comment puis-je vous aider ?";
+          translate("welcomeHelper");
 
       }
 
@@ -3600,6 +3830,7 @@ async function sendMessageToGemini(
 
     );
 
+    handleResponseCompleted(aiResponse);
 
     /* =========================
        SAUVEGARDE SUPABASE
@@ -4013,7 +4244,7 @@ function addMessage(
 
 
     sourcesTitle.textContent =
-      "🌐 Sources utilisées";
+      translate("sourcesUsed");
 
 
     sourcesContainer.appendChild(
@@ -4194,8 +4425,8 @@ menuButton.addEventListener(
 
 function renderConversationList() {
 
-  conversationList.innerHTML =
-    "";
+  conversationList.innerHTML = "";
+  if (favoriteConversationList) favoriteConversationList.innerHTML = "";
 
 
   if (
@@ -4252,7 +4483,7 @@ function renderConversationList() {
         ) +
         (
           conversation.title ||
-          "Nouvelle conversation"
+          translate("untitledConversation")
         );
 
 
@@ -4354,8 +4585,8 @@ function renderConversationList() {
 
       favoriteButton.textContent =
         conversation.favorite
-          ? "⭐ Retirer des favoris"
-          : "⭐ Ajouter aux favoris";
+          ? translate("removeFavorite")
+          : translate("addFavorite");
 
 
       favoriteButton.style.display =
@@ -4419,7 +4650,7 @@ function renderConversationList() {
 
 
       renameButton.textContent =
-        "✏️ Renommer";
+        translate("renameConversation");
 
 
       renameButton.style.display =
@@ -4460,7 +4691,7 @@ function renderConversationList() {
           const newTitle =
             prompt(
 
-              "Nouveau nom de la conversation :",
+              translate("renamePrompt"),
 
               conversation.title
 
@@ -4500,7 +4731,7 @@ function renderConversationList() {
 
 
       deleteButton.textContent =
-        "🗑️ Effacer la conversation";
+        translate("deleteConversation");
 
 
       deleteButton.style.display =
@@ -4544,7 +4775,7 @@ function renderConversationList() {
 
           const confirmed =
             confirm(
-              "Supprimer cette conversation ?"
+              translate("deleteConfirm")
             );
 
 
@@ -4643,7 +4874,7 @@ function renderConversationList() {
 
 
             alert(
-              "Impossible de supprimer la conversation."
+              translate("deleteError")
             );
 
           }
@@ -4734,9 +4965,11 @@ function renderConversationList() {
       );
 
 
-      conversationList.appendChild(
-        container
-      );
+      const targetList = conversation.favorite && favoriteConversationList
+        ? favoriteConversationList
+        : conversationList;
+
+      targetList.appendChild(container);
 
     }
   );
@@ -5021,15 +5254,14 @@ document
         "click",
         function() {
 
-          console.log(
-            "Langue choisie :",
-            option.dataset.language
-          );
+          const selectedLanguage = option.dataset.language;
+          if (["fr", "en", "nl", "es", "de"].includes(selectedLanguage)) {
+            appSettings.language = selectedLanguage;
+            saveAppSettings();
+            applyAppSettings();
+          }
 
-
-          languageMenu.classList.remove(
-            "open"
-          );
+          languageMenu.classList.remove("open");
 
         }
       );
@@ -5107,164 +5339,99 @@ settingsButton.addEventListener(
 
 
 /* =========================
-   ON / OFF
+   ON / OFF DES PRÉFÉRENCES
 ========================= */
+document.querySelectorAll(".toggle[data-setting]").forEach(function(toggle) {
+  toggle.addEventListener("click", async function() {
+    const key = toggle.dataset.setting;
+    if (!Object.prototype.hasOwnProperty.call(DEFAULT_APP_SETTINGS, key)) return;
 
-document
-  .querySelectorAll(
-    ".toggle"
-  )
-  .forEach(
-    function(toggle) {
-
-      toggle.addEventListener(
-        "click",
-        function() {
-
-          toggle.classList.toggle(
-            "active"
-          );
-
-
-          if (
-            toggle.classList.contains(
-              "active"
-            )
-          ) {
-
-            toggle.textContent =
-              "ON";
-
-          } else {
-
-            toggle.textContent =
-              "OFF";
-
-          }
-
-        }
-      );
-
+    const willEnable = appSettings[key] !== true;
+    if (willEnable && (key === "general" || key === "responses")) {
+      const permissionGranted = await askForNotificationPermission();
+      if (!permissionGranted) {
+        if (key === "responses") appSettings.responses = false;
+        if (key === "general") appSettings.general = false;
+        saveAppSettings();
+        syncAppSettingsControls();
+        return;
+      }
     }
-  );
 
+    appSettings[key] = willEnable;
+    saveAppSettings();
+    applyAppSettings();
+  });
+});
 
 /* =========================
    TAILLE DU TEXTE
 ========================= */
+function updateTextSize(value) {
+  if (!["small", "normal", "large"].includes(value)) return;
+  appSettings.textSize = value;
+  saveAppSettings();
+  applyAppSettings();
+}
 
-textSize.addEventListener(
-  "change",
-  function() {
+if (textSize) {
+  textSize.addEventListener("change", function() {
+    updateTextSize(textSize.value);
+  });
+}
 
-    document.body.classList.remove(
+if (settingsModalTextSize) {
+  settingsModalTextSize.addEventListener("change", function() {
+    updateTextSize(settingsModalTextSize.value);
+  });
+}
 
-      "text-small",
-
-      "text-normal",
-
-      "text-large"
-
-    );
-
-
-    document.body.classList.add(
-
-      "text-" +
-      textSize.value
-
-    );
-
-  }
-);
-
+if (settingsModalLanguage) {
+  settingsModalLanguage.addEventListener("change", function() {
+    const selectedLanguage = settingsModalLanguage.value;
+    if (["fr", "en", "nl", "es", "de"].includes(selectedLanguage)) {
+      appSettings.language = selectedLanguage;
+      saveAppSettings();
+      applyAppSettings();
+    }
+  });
+}
 
 /* =========================
-   RÉINITIALISER
+   OUVRIR / FERMER LES PARAMÈTRES COMPLETS
 ========================= */
+if (sidebarSettingsButton) {
+  sidebarSettingsButton.addEventListener("click", function(event) {
+    event.stopPropagation();
+    openSettingsModal();
+  });
+}
 
-resetSettings.addEventListener(
-  "click",
-  function() {
+if (closeSettingsModalButton) {
+  closeSettingsModalButton.addEventListener("click", closeSettingsModal);
+}
 
-    document.body.classList.remove(
-      "dark-mode"
-    );
+if (settingsModal) {
+  settingsModal.addEventListener("click", function(event) {
+    if (event.target === settingsModal) closeSettingsModal();
+  });
+}
 
-
-    /* Retour au mode clair par défaut */
-    localStorage.setItem(
-      TKI_APPEARANCE_KEY,
-      "light"
-    );
-
-
-    document.body.classList.remove(
-      "text-small",
-      "text-large"
-    );
-
-
-    document.body.classList.add(
-      "text-normal"
-    );
-
-
-    textSize.value =
-      "normal";
-
-
-    const soundToggle =
-      document.querySelector(
-        "#soundToggle"
-      );
-
-
-    soundToggle.classList.add(
-      "active"
-    );
-
-
-    soundToggle.textContent =
-      "ON";
-
-
-    const animationToggle =
-      document.querySelector(
-        "#animationToggle"
-      );
-
-
-    animationToggle.classList.add(
-      "active"
-    );
-
-
-    animationToggle.textContent =
-      "ON";
-
-
-    document
-      .querySelectorAll(
-        "#notificationMenu .toggle"
-      )
-      .forEach(
-        function(toggle) {
-
-          toggle.classList.add(
-            "active"
-          );
-
-
-          toggle.textContent =
-            "ON";
-
-        }
-      );
-
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape" && settingsModal && settingsModal.classList.contains("open")) {
+    closeSettingsModal();
   }
-);
+});
 
+/* =========================
+   RÉINITIALISER LES PRÉFÉRENCES
+========================= */
+function handleResetSettings() {
+  resetAppSettings();
+}
+
+if (resetSettings) resetSettings.addEventListener("click", handleResetSettings);
+if (settingsModalResetButton) settingsModalResetButton.addEventListener("click", handleResetSettings);
 
 /* =========================
    CLIQUER AILLEURS
@@ -5344,7 +5511,8 @@ input.addEventListener(
 
 
 /* =========================
-   APPLICATION PERSONNALISATION
+   APPLICATION DES PRÉFÉRENCES ET PERSONNALISATION
 ========================= */
 
+applyAppSettings();
 applyTKIPersonalization();
